@@ -1,0 +1,22 @@
+mcs.metadata:
+  componentName: Fallback
+  description: ユーザーの発話が既存のTopicに一致しないときに実行されるシステムTopicです。
+kind: AdaptiveDialog
+beginDialog:
+  kind: OnUnknownIntent
+  id: main
+  actions:
+    - kind: ConditionGroup
+      id: conditionGroup_LktzXw
+      conditions:
+        - id: conditionItem_tlGIVo
+          condition: =System.FallbackCount < 3
+          actions:
+            - kind: SendActivity
+              id: sendMessage_QZreqo
+              activity: 申し訳ありません。その内容には回答できませんでした。別の表現でお試しください。
+
+      elseActions:
+        - kind: BeginDialog
+          id: 5aXj5M
+          dialog: revic_TeamsMeetingAnswerAssistant.topic.Escalate

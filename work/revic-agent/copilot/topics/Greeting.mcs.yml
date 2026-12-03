@@ -1,0 +1,28 @@
+mcs.metadata:
+  componentName: Greeting
+  description: ユーザーがエージェントに挨拶したときに実行されるTopicです。
+kind: AdaptiveDialog
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent:
+    displayName: Greeting
+    includeInOnSelectIntent: false
+    triggerQueries:
+      - Good afternoon
+      - Good morning
+      - Hello
+      - Hey
+      - Hi
+
+  actions:
+    - kind: SendActivity
+      id: sendMessage_abmysR
+      activity:
+        text:
+          - こんにちは。本日はどのようなお手伝いができますか？
+        speak:
+          - こんにちは。<break strength="medium" />どのようなお手伝いができますか？
+
+    - kind: CancelAllDialogs
+      id: cancelAllDialogs_01At22

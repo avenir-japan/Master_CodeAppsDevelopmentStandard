@@ -1,0 +1,10 @@
+mcs.metadata:
+  componentName: REVIC_FAQ_ナレッジ検証用v5.xlsx
+  description: 問い合わせ台帳に登録されたFAQ ID・対象ツール・質問・回答・検索キーワードを根拠に回答するときに使用します。K-1貴社資料に該当する記載がない場合に、社内運用や申請方法など台帳の回答を優先します。回答欄が空欄の場合は台帳だけを根拠に断定せず、K-3公開情報を補助的に使用するか、社内の根拠がなければ回答を作成しません。
+kind: KnowledgeSourceConfiguration
+source:
+  kind: FederatedStructuredSearchSource
+  connectionProperties:
+    mode: Invoker
+
+  skillConfiguration: REVIC_FAQ_v5xlsx_wNEBT2ZW7GGJO9GgnjlwC

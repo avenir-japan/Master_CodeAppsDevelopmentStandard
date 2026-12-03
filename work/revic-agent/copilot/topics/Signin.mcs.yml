@@ -1,0 +1,22 @@
+mcs.metadata:
+  componentName: Sign in
+  description: エージェントがユーザーのサインインを必要とするときに実行されるシステムTopicです。
+kind: AdaptiveDialog
+beginDialog:
+  kind: OnSignIn
+  id: main
+  actions:
+    - kind: ConditionGroup
+      id: conditionGroup_ypjGKL
+      conditions:
+        - id: conditionItem_7XYIIR
+          condition: =System.SignInReason = SignInReason.SignInRequired
+          actions:
+            - kind: SendActivity
+              id: sendMessage_1jHUNO
+              activity: ご案内するために、サインインしてください。
+
+    - kind: OAuthInput
+      id: gOjhZA
+      title: サインイン
+      text: 続行するにはサインインしてください。

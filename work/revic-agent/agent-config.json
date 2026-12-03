@@ -1,0 +1,67 @@
+{
+  "displayName": "Teams・会議 回答案アシスタント",
+  "architecture": "v1",
+  "harness": "standard",
+  "orchestration": "generative",
+  "primaryLanguage": "ja-JP",
+  "channel": "Microsoft 365 Copilot",
+  "instructionsFile": "../spec/指示文案.md",
+  "settings": {
+    "useGeneralKnowledge": false,
+    "useWebSearch": false,
+    "useFileAndImageInput": false,
+    "usePowerAutomate": false,
+    "customTopics": false
+  },
+  "knowledge": [
+    {
+      "id": "K-1",
+      "displayName": "貴社資料",
+      "role": "活用ガイド・Teamsの手引き。開発・検証では指定のPDFを使用し、REVIC環境では資料へ差し替える。",
+      "registration": "SharePoint",
+      "environmentSpecific": true
+    },
+    {
+      "id": "K-2",
+      "displayName": "問い合わせ台帳",
+      "role": "6列のFAQ台帳。指定のExcelを暫定採用として検証し、SharePointリストは代替候補とする。",
+      "registration": "Excel",
+      "status": "provisional",
+      "environmentSpecific": true,
+      "columns": ["FAQ ID", "質問", "回答", "検索キーワード", "対象ツール", "問い合わせ種別"]
+    },
+    {
+      "id": "K-3",
+      "displayName": "公開情報",
+      "role": "登録済み公式ヘルプサイト。K-1・K-2にない一般操作を補う。",
+      "registration": "Public website",
+      "sites": [
+        { "tool": "Teams", "url": "https://support.microsoft.com/ja-jp/teams/" },
+        { "tool": "Webex", "url": "https://help.webex.com/ja-jp" },
+        { "tool": "Zoom", "url": "https://support.zoom.com/hc/ja" },
+        { "tool": "Google Meet", "url": "https://support.google.com/meet/" }
+      ]
+    }
+  ],
+  "conversationStarters": [
+    {
+      "title": "問い合わせの回答案を作る",
+      "text": "次の問い合わせの回答案を作成してください。"
+    },
+    {
+      "title": "追加情報で作り直す",
+      "text": "問い合わせ者から次の返信がありました。回答案を更新してください。"
+    },
+    {
+      "title": "複数の質問を整理する",
+      "text": "次の問い合わせに含まれる質問を分けて、それぞれの回答案を作成してください。"
+    }
+  ],
+  "manualSteps": [
+    "Copilot Studio UIで日本語（日本）のv1エージェントを作成する",
+    "対象ソリューションを選択し、プロビジョニング完了を待つ",
+    "K-1・K-2・K-3をUIで登録し、K-1・K-2はターゲット環境で差し替える",
+    "一般のWeb検索とAIの一般的な知識をオフにする",
+    "公開後にテストケース.mdの①②③を分けて実行する"
+  ]
+}

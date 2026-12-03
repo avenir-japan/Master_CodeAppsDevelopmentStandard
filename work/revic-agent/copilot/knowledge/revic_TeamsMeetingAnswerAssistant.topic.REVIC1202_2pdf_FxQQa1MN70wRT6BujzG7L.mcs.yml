@@ -1,0 +1,10 @@
+mcs.metadata:
+  componentName: REVIC検証用ナレッジダミー1202_2.pdf
+  description: Teams・会議に関する貴社資料や活用ガイドを根拠に回答する必要があるときに使用します。K-2問い合わせ台帳に回答がない場合でも、資料に操作方法や社内手順が記載されていれば、このナレッジを優先します。社内の利用可否や承認を資料から確認できない場合は、可否を断定しません。
+kind: KnowledgeSourceConfiguration
+source:
+  kind: FederatedStructuredSearchSource
+  connectionProperties:
+    mode: Invoker
+
+  skillConfiguration: REVIC1202_2pdf_P3YG99aAxtHbzRUIXg8bt

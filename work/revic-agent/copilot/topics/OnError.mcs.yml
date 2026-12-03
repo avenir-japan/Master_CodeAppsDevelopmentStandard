@@ -1,0 +1,48 @@
+mcs.metadata:
+  componentName: On Error
+  description: エージェントでエラーが発生したときに実行されるシステムTopicです。テストチャットでは、エラーの詳細が表示されます。
+kind: AdaptiveDialog
+startBehavior: UseLatestPublishedContentAndCancelOtherTopics
+beginDialog:
+  kind: OnError
+  id: main
+  actions:
+    - kind: SetVariable
+      id: setVariable_timestamp
+      variable: init:Topic.CurrentTime
+      value: =Text(Now(), DateTimeFormat.UTC)
+
+    - kind: ConditionGroup
+      id: condition_1
+      conditions:
+        - id: bL4wmY
+          condition: =System.Conversation.InTestMode = true
+          actions:
+            - kind: SendActivity
+              id: sendMessage_XJBYMo
+              activity: |-
+                エラーメッセージ: {System.Error.Message}
+                エラーコード: {System.Error.Code}
+                会話ID: {System.Conversation.Id}
+                発生時刻（UTC）: {Topic.CurrentTime}
+
+      elseActions:
+        - kind: SendActivity
+          id: sendMessage_dZ0gaF
+          activity:
+            text:
+              - |-
+                エラーが発生しました。
+                エラーコード: {System.Error.Code}
+                会話ID: {System.Conversation.Id}
+                発生時刻（UTC）: {Topic.CurrentTime}。
+            speak:
+              - エラーが発生しました。もう一度お試しください。
+
+    - kind: LogCustomTelemetryEvent
+      id: 9KwEAn
+      eventName: OnErrorLog
+      properties: "={ErrorMessage: System.Error.Message, ErrorCode: System.Error.Code, TimeUTC: Topic.CurrentTime, ConversationId: System.Conversation.Id}"
+
+    - kind: CancelAllDialogs
+      id: NW7NyY

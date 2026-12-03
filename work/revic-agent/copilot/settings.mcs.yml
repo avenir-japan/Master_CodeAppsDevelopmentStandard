@@ -1,0 +1,25 @@
+displayName: Teams・会議 回答案アシスタント
+schemaName: revic_TeamsMeetingAnswerAssistant
+accessControlPolicy: GroupMembership
+authenticationMode: Integrated
+authenticationTrigger: Always
+configuration:
+  settings:
+    GenerativeActionsEnabled: true
+
+  isAgentConnectable: true
+  gPTSettings:
+    defaultSchemaName: revic_TeamsMeetingAnswerAssistant.gpt.default
+
+  aISettings:
+    useModelKnowledge: false
+    isFileAnalysisEnabled: false
+    isSemanticSearchEnabled: true
+    optInUseLatestModels: false
+
+  recognizer:
+    kind: GenerativeAIRecognizer
+
+publishedOn: 2026-12-02T11:14:22.0000000Z
+template: default-2.1.0
+language: 1033

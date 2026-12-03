@@ -1,0 +1,15 @@
+mcs.metadata:
+  componentName: Conversation Start
+  description: 新しい会話の開始を示すActivityを受信したときに実行されるシステムTopicです。エージェントから会話を開始しない場合は、このTopicを無効にしてください。
+kind: AdaptiveDialog
+beginDialog:
+  kind: OnConversationStart
+  id: main
+  actions:
+    - kind: SendActivity
+      id: sendMessage_M0LuhV
+      activity:
+        text:
+          - こんにちは、{System.Bot.Name}です。どのようなお手伝いができますか？
+        speak:
+          - {System.Bot.Name}をご利用いただきありがとうございます。一部の回答はAIが生成するため、正確性の確認が必要な場合があります。本日はどのようなお手伝いができますか？
