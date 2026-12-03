@@ -1,0 +1,11 @@
+{
+  "displayName": "REVIC Teams回答案 新規検証",
+  "uniqueName": "REVICTeamsAnswerNew",
+  "publisher": {
+    "displayName": "REVIC新規検証",
+    "uniqueName": "revicnew",
+    "prefix": "revicnew"
+  },
+  "type": "Unmanaged",
+  "notes": "既存のTeams・会議 回答案アシスタントとは分離した検証用ソリューション。"
+}

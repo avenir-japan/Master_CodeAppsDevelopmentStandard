@@ -1,0 +1,35 @@
+{
+  "displayName": "Teams・会議 回答案アシスタント（新規検証）",
+  "solution": {
+    "uniqueName": "REVICTeamsAnswerNew",
+    "displayName": "REVIC Teams回答案 新規検証",
+    "publisherUniqueName": "revicnew",
+    "publisherDisplayName": "REVIC新規検証"
+  },
+  "architecture": "v1",
+  "harness": "standard",
+  "orchestration": "generative",
+  "primaryLanguage": "ja-JP",
+  "settings": {
+    "useGeneralKnowledge": false,
+    "useWebSearch": false,
+    "useFileAndImageInput": false,
+    "usePowerAutomate": false,
+    "customTopics": false
+  },
+  "knowledge": [
+    {
+      "id": "K-1",
+      "displayName": "社内資料",
+      "role": "Teams・オンライン会議の活用ガイド。社内の手順・運用を回答する最優先の根拠。",
+      "registration": "SharePoint"
+    },
+    {
+      "id": "K-2",
+      "displayName": "問い合わせ台帳",
+      "role": "FAQ ID、質問、回答、検索キーワード、対象ツール、問い合わせ種別を持つ台帳。K-1にない補足情報。",
+      "registration": "Excel",
+      "status": "provisional"
+    }
+  ]
+}
